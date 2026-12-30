@@ -40,6 +40,17 @@ jobs:
           ECR_REPOSITORY: ${{ vars.ECR_REPOSITORY }}
           IMAGE_TAG: ${{ github.sha }}
         run: |
+          EXISTING=$(aws ecr batch-get-image \
+            --repository-name "${ECR_REPOSITORY}" \
+            --image-ids "imageTag=${IMAGE_TAG}" \
+            --query "images[0].imageId.imageTag" \
+            --output text 2>/dev/null || echo "None")
+
+          if [[ "${EXISTING}" == "${IMAGE_TAG}" ]]; then
+            echo "Image ${IMAGE_TAG} already exists in ECR (immutable). Skipping build & push."
+            exit 0
+          fi
+
           docker build \
             -f backend/Dockerfile.prod \
             -t "${ECR_REGISTRY}/${ECR_REPOSITORY}:${IMAGE_TAG}" \
