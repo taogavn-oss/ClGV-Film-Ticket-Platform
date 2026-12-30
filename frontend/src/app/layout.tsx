@@ -24,6 +24,8 @@ const instrumentSerif = Instrument_Serif({
   display: 'swap',
 });
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'ClGV - Film Ticket Platform',
   description: 'Trải nghiệm điện ảnh đỉnh cao phong cách CGV - Chuẩn mực điện ảnh thế hệ mới',
