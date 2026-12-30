@@ -5,6 +5,8 @@ import { Ticket, Compass, Sparkles, MapPin, ChevronRight, ShieldCheck } from 'lu
 
 import { API_BASE_URL } from '@/config/env';
 
+export const dynamic = 'force-dynamic';
+
 async function getHomeData() {
   try {
     const res = await fetch(`${API_BASE_URL}/home`, { cache: 'no-store' });

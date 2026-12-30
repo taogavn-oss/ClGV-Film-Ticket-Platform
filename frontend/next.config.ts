@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: 'via.placeholder.com',
       },
+      {
+        protocol: 'http',
+        hostname: '16.179.215.65',
+      },
+      {
+        protocol: 'https',
+        hostname: '16.179.215.65',
+      },
     ],
   },
 };
