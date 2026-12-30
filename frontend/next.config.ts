@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
         protocol: 'https',
         hostname: '16.179.215.65',
       },
+      {
+        protocol: 'https',
+        hostname: '16-179-215-65.sslip.io',
+      },
     ],
   },
 };
